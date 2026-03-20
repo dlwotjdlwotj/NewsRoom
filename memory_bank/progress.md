@@ -13,3 +13,7 @@
 - [x] `app/main.py` 애플리케이션 진입점 생성 (news 라우터 연결 완료).
 - [x] `uvicorn` 실행으로 로컬 개발 테스트 서버 구동 (API 문서 `/docs` 개방).
 - [x] FastAPI 뉴스룸 백엔드 MVP 완성 (기반 설계 및 파이프라인 연동).
+- [x] 기존 FastAPI 백엔드를 **Streamlit 단일 UI 애플리케이션 구조로 리팩토링** (캐싱, 사이드바 등 피드백 적용).
+- [x] `app/` 폴더 정리 및 `services/` 루트 디렉토리 분리로 경로 상대화 및 PYTHONPATH 문제 차단.
+- [x] Streamlit 환경에 맞춘 서비스 비동기(async) 의존성 제거 및 전체 동기식(sync) 전환.
+- [x] `requirements.txt` 간소화 (FastAPI 관련 구형 패키지 제외).

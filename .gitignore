@@ -16,3 +16,6 @@ __pycache__/
 .vscode/
 .idea/
 .cursor/plans/
+
+# Streamlit config & secrets
+.streamlit/secrets.toml

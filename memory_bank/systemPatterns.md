@@ -1,16 +1,14 @@
 # System Patterns
 
 ## 아키텍처 패턴 (Architectural Patterns)
-이 프로젝트는 **Router-Service 패턴**을 사용합니다.
-1. **Routers (`app/routers/`)**: 
-   - HTTP 요청을 수신하고, 검증(Pydantic)을 수행.
-   - 비즈니스 로직을 Services 계층에 위임 후 응답 포맷팅 진행.
-2. **Services (`app/services/`)**: 
+이 프로젝트는 **단일 UI-Service 패턴**으로 간소화되었습니다.
+1. **Presentation (`streamlit_app.py`)**: 
+   - Streamlit을 활용하여 사용자 입/출력을 처리.
+   - 캐싱(`@st.cache_data`)을 통한 비용 최소화 및 성능 고도화.
+2. **Services (`services/`)**: 
    - 순수 비즈니스 로직 (RSS 읽기, AI 요약하기) 처리.
-   - 라우터 외의 다른 모듈에서도 재사용 가능하도록 설계.
-3. **Schemas (`app/schemas/`)**: 
-   - 데이터 교환을 위한 단일 출처 (Request/Response DTO).
+   - 외부 라이브러리(Feedparser, Gemini SDK)와 결합하여 데이터 변환 수행.
 
 ## 주요 컴포넌트
-- `rss.py`: 외부 RSS XML 데이터를 파싱.
-- `gemini.py`: 프롬프트 생성 및 언어모델 추론 로직 통합.
+- `rss_service.py`: 외부 RSS XML 데이터를 동기(sync)적으로 파싱.
+- `summary_service.py`: 프롬프트 생성 및 언어모델 추론 로직을 동기(sync)적으로 호출.

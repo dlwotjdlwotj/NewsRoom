@@ -6,7 +6,6 @@ def fetch_rss_items(feed_url: str, limit: int = 5) -> list[dict]:
     """
     feed = feedparser.parse(feed_url)
     
-    # 파싱 실패 시 feed.entries가 빈 리스트가 됨
     if not feed.entries:
         raise ValueError("RSS 피드를 파싱할 수 없거나 기사가 존재하지 않습니다.")
         
@@ -16,7 +15,7 @@ def fetch_rss_items(feed_url: str, limit: int = 5) -> list[dict]:
             "title": entry.get("title", "No Title"),
             "link": entry.get("link", feed_url),
             "published": entry.get("published", None),
-            "summary": entry.get("summary", "") # 원본 summary
+            "summary": entry.get("summary", "") 
         }
         articles.append(article)
         
